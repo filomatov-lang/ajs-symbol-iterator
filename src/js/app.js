@@ -3,12 +3,12 @@ export default class Team {
     this.characters = [...characters];
   }
 
-  [Symbol.iterator] = function () {
+  [Symbol.iterator] = function iteratorFn() {
     let index = 0;
 
     return {
       next: () => {
-        if (index < characters.length) {
+        if (index < this.characters.length) {
           const value = this.characters[index];
           index += 1;
           return { done: false, value };
